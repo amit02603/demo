@@ -46,8 +46,7 @@ exports.deleteUser = async (req, res) => {
     const id = req.params.id;
     try {
         const delUser = await User.findByIdAndDelete(id)
-        res.send("User has been deleted");
-
+        res.send("User has been deleted").json(delUser);
     }
     catch (err) {
         res.status(404).json(err.message)
